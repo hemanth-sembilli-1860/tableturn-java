@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class TableRepository {
   
-  /** One tables row: its number, its seats, its section and the seating on it (null when none).*/
+    /** One tables row: its number, its seats, its section and the seating on it (null when none).*/
     public record Row(String no, int seats, Section section, Long currentSeatingId) {    
     }
 
@@ -29,6 +29,12 @@ public class TableRepository {
     public Optional<Row> one(long branchId,String no){
         return jdbc.sql("SELECT no, seats, section, current_seating_id FROM tables WHERE branch_id = ? AND no = ?")
                 .params(branchId,no).query(Row.class).optional();
+    }
+
+    /** The seats of the largest table in the branch: no party bigger than this can ever be seated. */
+    public int largest(long branchId) {
+        return jdbc.sql("SELECT MAX(seats) FROM tables WHERE branch_id = ?").param(branchId)
+                .query(Integer.class).single();
     }
 
     public void insert(long branchId,String no,int seats,Section section) {
