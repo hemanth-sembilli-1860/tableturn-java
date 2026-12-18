@@ -51,7 +51,7 @@ public class PartyService {
     long branchId = branchId(branch);
     PartyRepository.Row row = PartyIds.parse(partyId).flatMap(id -> parties.find(branchId,id))
     .orElseThrow(()-> new NoSuchParty(partyId));
-    return new PartyView(partyId,row.name(),row.covers(),row.state(),row.position(),row.joinedAt(), row.quotedMinutes(), row.quotedAt(), row.waitedMinutes());
+    return new PartyView(partyId,row.name(),row.covers(),row.state(),row.position(),row.joinedAt(), row.quotedMinutes(), row.quotedAt(), row.waitedMinutes(), row.table());
   }
   public int stampWait(long partyId,Instant joinedAt,Instant seatedAt){
     int waited = (int)Duration.between(joinedAt,seatedAt).toMinutes();
